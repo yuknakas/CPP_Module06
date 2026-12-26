@@ -72,6 +72,28 @@ Notes:
 - Iterators vs. index: `std::string::interator` was used in this case, as iterators are favored in algorithims and containers, and can be further optimized by the compiler[^4], but I doubt that there is much of a difference in this case.
 - Non-instantiable class:
 
+## ex01
+> uintptr_t  
+Include: <stdint.h>.  Alternatively, <inttypes.h>.
+An unsigned integer type such that any valid (void *) value can be converted to this type  andback.   According  to  the  C  language standard, it shall be capable of storing values in the range [0, UINTPTR_MAX].  
+The length modifier for uintptr_t for the printf(3) family of functions  is  expanded  by  the macros PRIuPTR, PRIoPTR, PRIxPTR, and PRIXPTR (defined in <inttypes.h>); resulting commonly in %"PRIuPTR" or %"PRIxPTR" for printing uintptr_t values.  The length modifier for uintptr_t for the  scanf(3) family of functions is expanded by the macros SCNuPTR, SCNoPTR, SCNxPTR, and SC‐NXPTR (defined in <inttypes.h>); resulting commonly in %"SCNuPTR" or %"SCNxPTR"  for  scanning uintptr_t values.  
+Conforming to: C99 and later; POSIX.1-2001 and later.  
+See also: the intptr_t and void * types in this page.
+-- Taken from man uintptr_t
+
+So, I used `reinterpret_cast` to treat the `Data *` as raw bits and convert it to the `uintptr_t`, then back to `Data *`.
+
+## ex02
+We use `dynamic_cast` to determine which child class the `Base *` is. According to CPP Reference:  
+dynamic_cast<`target_type`>(`expression`)
+> 1)  If the type of `expression` is exactly `target-type` or a less cv-qualified version of  `target-type`, the result is the value of `expression` with type `target-type`.  
+> 5) iii) If `target-type` is a **pointer type**, the result is the *null pointer* value of `target-type`. If `target-type` is a **reference type**, an *exception* of a type that would match a handler of type `std::bad_cast` is thrown.
+
+So, if we are to work with pointers, we can do:  
+dynamic_cast<`child_class *`>(`ptr`) which would result in a casted pointer if the classes match, and `NULL` if the class do not match.  
+If we were to work with references, we can do:  
+dynamic_cast<`child_class &`>(`ref`) which would throw an error if the classes do not match.
+
 ## AI Usage
 AI was used to understand some functions in c++ libraries. Namely, I have learned that ofstream does not throw an exception even if an error happens.  
 It was also used to assist the making of the README.md document, such as adding quotes, footnotes, and code blocks that correspond to a coding language.
@@ -84,3 +106,4 @@ Exercises 00-03 are all placed in the root directory, with all files required fo
 [^2]: [GeeksforGeeks. “Type Conversion in C.” 4 Apr. 2016.](https://www.geeksforgeeks.org/c/type-conversion-c/)  
 [^3]: [CPP Reference. “Std::Stof, Std::Stod, Std::Stold - Cppreference.Com.” 2026.](https://en.cppreference.com/cpp/string/basic_string/stof)  
 [^4]: [Zhuanfou Digital Technology (Shanghai) Co., Ltd. “In-Depth Comparative Analysis of Iterator Loops Vs Index Loops.” Zhuanfou Digital Technology (Shanghai) Co., Ltd., 22 Nov. 2025.](https://devgex.com/en/article/00017831#:~:text=Abstract%3A%20This%20article%20provides%20a%20comprehensive%20examination%20of,including%20generic%20programming%2C%20container%20compatibility%2C%20and%20performance%20optimization.)
+[^5]: [CPP Reference. (2024). Dynamic_cast conversion - cppreference.Com. Cppreference.Com.](https://en.cppreference.com/cpp/language/dynamic_cast)
