@@ -6,11 +6,11 @@
 /*   By: yuknakas <yuknakas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/07 20:19:48 by yuknakas          #+#    #+#             */
-/*   Updated: 2026/12/25 19:15:39 by yuknakas         ###   ########.fr       */
+/*   Updated: 2026/12/26 21:54:03 by yuknakas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ScalarConverter.hpp"
+#include "../include/ScalarConverter.hpp"
 #include <iostream>
 #include <string>
 

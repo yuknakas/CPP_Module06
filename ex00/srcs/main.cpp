@@ -6,11 +6,11 @@
 /*   By: yuknakas <yuknakas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/12/25 18:54:47 by yuknakas          #+#    #+#             */
-/*   Updated: 2026/12/25 19:20:23 by yuknakas         ###   ########.fr       */
+/*   Updated: 2026/12/27 03:04:00 by yuknakas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ScalarConverter.hpp"
+#include "../include/ScalarConverter.hpp"
 #include <iostream>
 
 int main()
@@ -33,6 +33,12 @@ int main()
 	ScalarConverter::convert("500");
 	std::cout << "=========== CASE -1000 =========" << std::endl;
 	ScalarConverter::convert("-1000");
+
+	std::cout << "=========== CASE 10000.0f =========" << std::endl;
+	ScalarConverter::convert("10000.0f");
+
+	std::cout << "=========== CASE -100000000000.0 =========" << std::endl;
+	ScalarConverter::convert("-100000000000.0");
 
 	return (0);
 }

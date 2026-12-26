@@ -6,11 +6,11 @@
 /*   By: yuknakas <yuknakas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/08 11:15:30 by yuknakas          #+#    #+#             */
-/*   Updated: 2026/12/19 17:38:58 by yuknakas         ###   ########.fr       */
+/*   Updated: 2026/12/27 03:06:28 by yuknakas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
-#include "ScalarConverter.hpp"
+#include "../include/ScalarConverter.hpp"
 #include <iostream>
 #include <string>
 
@@ -67,7 +67,7 @@ static float	stringToFloat( std::string param )
 	while (std::isdigit(*it))
 	{
 		if ((sign == 1 && nbr > (FLOAT_MAX - (*it - '0')) / 10) ||
-			(sign == -1 && nbr > -(FLOAT_MIN + (*it - '0')) / 10))
+			(sign == -1 && nbr > -(-FLOAT_MAX + (*it - '0')) / 10))
 		{
 			std::cout << "Error: parameter beyond float limits." << std::endl;
 			std::cout << "Resolve: parameter treated as '-1.0f'" << std::endl;
@@ -122,7 +122,7 @@ static double	stringToDouble( std::string param )
 	while (std::isdigit(*it))
 	{
 		if ((sign == 1 && nbr > (DOUBLE_MAX - (*it - '0')) / 10) ||
-			(sign == -1 && nbr > -(DOUBLE_MIN + (*it - '0')) / 10))
+			(sign == -1 && nbr > -(-DOUBLE_MAX + (*it - '0')) / 10))
 		{
 			std::cout << "Error: parameter beyond double limits." << std::endl;
 			std::cout << "Resolve: parameter treated as '-1.0'" << std::endl;
@@ -183,7 +183,7 @@ static int	stringToInt( std::string param )
 	while (std::isdigit(*it))
 	{
 		if ((sign == 1 && nbr > (INT_MAX - (*it - '0')) / 10) ||
-			(sign == -1 && nbr > -(INT_MIN + (*it - '0')) / 10))
+			(sign == -1 && nbr > -((long)INT_MIN + (*it - '0')) / 10))
 		{
 			std::cout << "Error: parameter beyond int limits." << std::endl;
 			std::cout << "Resolve: parameter treated as '-1'" << std::endl;
