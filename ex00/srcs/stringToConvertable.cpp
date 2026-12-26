@@ -6,7 +6,7 @@
 /*   By: yuknakas <yuknakas@student.42.fr>          +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/10/08 11:15:30 by yuknakas          #+#    #+#             */
-/*   Updated: 2026/12/27 03:06:28 by yuknakas         ###   ########.fr       */
+/*   Updated: 2026/12/27 05:05:28 by yuknakas         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -84,15 +84,7 @@ static float	stringToFloat( std::string param )
 	}
 	++it;
 	while (std::isdigit(*it))
-	{
-		if (*it != '0')
-		{
-			std::cout << "Error: fractional values not allowed." << std::endl;
-			std::cout << "Resolve: parameter treated as '-1.0f'" << std::endl;
-			return (-1.0f);
-		}
 		++it;
-	}
 	if (*it != 'f' || ++it != param.end())
 	{
 		std::cout << "Error: invalid float representation. Trailing letters." << std::endl;
@@ -139,15 +131,7 @@ static double	stringToDouble( std::string param )
 	}
 	++it;
 	while (std::isdigit(*it))
-	{
-		if (*it != '0')
-		{
-			std::cout << "Error: fractional values not allowed." << std::endl;
-			std::cout << "Resolve: parameter treated as '-1.0'" << std::endl;
-			return (-1.0);
-		}
 		++it;
-	}
 	if (it != param.end())
 	{
 		std::cout << "Error: invalid double representation. Trailing letters." << std::endl;
